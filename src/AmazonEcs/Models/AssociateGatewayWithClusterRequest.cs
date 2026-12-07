@@ -1,0 +1,31 @@
+using System;
+using System.Text.Json.Serialization;
+using AmazonEcs.Core.Models;
+
+namespace AmazonEcs.Models;
+
+public record AssociateGatewayWithClusterRequest
+{
+    /// <summary>
+    /// The name or Amazon Resource Name (ARN) of the gateway to associate.
+    /// </summary>
+    [JsonPropertyName("gateway")]
+    public required string Gateway
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    /// <summary>
+    /// The name or Amazon Resource Name (ARN) of the cluster to associate the gateway with.
+    /// </summary>
+    [JsonPropertyName("cluster")]
+    public required string Cluster
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+}

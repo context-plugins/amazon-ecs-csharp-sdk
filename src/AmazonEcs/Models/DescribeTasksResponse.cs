@@ -1,0 +1,51 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+using AmazonEcs.Core.Extensions;
+using AmazonEcs.Core.Models;
+
+namespace AmazonEcs.Models;
+
+public record DescribeTasksResponse
+{
+    /// <summary>
+    /// The list of tasks.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("tasks")]
+    public IReadOnlyList<TaskModel>? Tasks { get; init; }
+
+    /// <summary>
+    /// Any failures associated with the call.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("failures")]
+    public IReadOnlyList<Failure>? Failures { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(DescribeTasksResponse? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Tasks.ValueEquals(other.Tasks)
+            && Failures.ValueEquals(other.Failures)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Tasks);
+        hash.AddValue(Failures);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
+}
