@@ -12,6 +12,7 @@ Accessor: `client.ServiceDeploymentApi` · Source: `src/AmazonEcs/Api/ServiceDep
 - **Signature**: `DescribeServiceDeployments(DescribeServiceDeploymentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeServiceDeploymentsError>> DescribeServiceDeploymentsAsResult(DescribeServiceDeploymentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeServiceDeploymentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.ServiceDeploymentApi` · Source: `src/AmazonEcs/Api/ServiceDep
 - **Signature**: `ListServiceDeployments(ListServiceDeploymentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListServiceDeploymentsError>> ListServiceDeploymentsAsResult(ListServiceDeploymentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListServiceDeploymentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.ServiceDeploymentApi` · Source: `src/AmazonEcs/Api/ServiceDep
 - **Signature**: `StopServiceDeployment(StopServiceDeploymentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StopServiceDeploymentError>> StopServiceDeploymentAsResult(StopServiceDeploymentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopServiceDeploymentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

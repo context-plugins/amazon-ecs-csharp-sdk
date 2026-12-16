@@ -12,6 +12,7 @@ Accessor: `client.TaskDefinitions` · Source: `src/AmazonEcs/Api/TaskDefinitions
 - **Signature**: `DeleteTaskDefinitions(DeleteTaskDefinitionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteTaskDefinitionsError>> DeleteTaskDefinitionsAsResult(DeleteTaskDefinitionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteTaskDefinitionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.TaskDefinitions` · Source: `src/AmazonEcs/Api/TaskDefinitions
 - **Signature**: `DeregisterTaskDefinition(DeregisterTaskDefinitionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeregisterTaskDefinitionError>> DeregisterTaskDefinitionAsResult(DeregisterTaskDefinitionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeregisterTaskDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.TaskDefinitions` · Source: `src/AmazonEcs/Api/TaskDefinitions
 - **Signature**: `DescribeTaskDefinition(DescribeTaskDefinitionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeTaskDefinitionError>> DescribeTaskDefinitionAsResult(DescribeTaskDefinitionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeTaskDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.TaskDefinitions` · Source: `src/AmazonEcs/Api/TaskDefinitions
 - **Signature**: `ListTagsForResource3(ListTagsForResource3Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListTagsForResource3Error>> ListTagsForResource3AsResult(ListTagsForResource3Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTagsForResource3Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +76,7 @@ Accessor: `client.TaskDefinitions` · Source: `src/AmazonEcs/Api/TaskDefinitions
 - **Signature**: `ListTaskDefinitionFamilies2(ListTaskDefinitionFamilies2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListTaskDefinitionFamilies2Error>> ListTaskDefinitionFamilies2AsResult(ListTaskDefinitionFamilies2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTaskDefinitionFamilies2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -87,6 +92,7 @@ Accessor: `client.TaskDefinitions` · Source: `src/AmazonEcs/Api/TaskDefinitions
 - **Signature**: `ListTaskDefinitions(ListTaskDefinitionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListTaskDefinitionsError>> ListTaskDefinitionsAsResult(ListTaskDefinitionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTaskDefinitionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -102,6 +108,7 @@ Accessor: `client.TaskDefinitions` · Source: `src/AmazonEcs/Api/TaskDefinitions
 - **Signature**: `RegisterTaskDefinition(RegisterTaskDefinitionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RegisterTaskDefinitionError>> RegisterTaskDefinitionAsResult(RegisterTaskDefinitionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RegisterTaskDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -117,6 +124,7 @@ Accessor: `client.TaskDefinitions` · Source: `src/AmazonEcs/Api/TaskDefinitions
 - **Signature**: `TagResource3(TagResource3Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, TagResource3Error>> TagResource3AsResult(TagResource3Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TagResource3Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -132,6 +140,7 @@ Accessor: `client.TaskDefinitions` · Source: `src/AmazonEcs/Api/TaskDefinitions
 - **Signature**: `UntagResource3(UntagResource3Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UntagResource3Error>> UntagResource3AsResult(UntagResource3Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UntagResource3Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

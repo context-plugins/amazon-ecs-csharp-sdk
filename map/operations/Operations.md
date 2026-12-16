@@ -12,6 +12,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `ContinueServiceDeployment(ContinueServiceDeploymentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ContinueServiceDeploymentError>> ContinueServiceDeploymentAsResult(ContinueServiceDeploymentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ContinueServiceDeploymentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `DescribeDaemonDeployments(DescribeDaemonDeploymentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeDaemonDeploymentsError>> DescribeDaemonDeploymentsAsResult(DescribeDaemonDeploymentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeDaemonDeploymentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `DescribeDaemonRevisions(DescribeDaemonRevisionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeDaemonRevisionsError>> DescribeDaemonRevisionsAsResult(DescribeDaemonRevisionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeDaemonRevisionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `DescribeGatewayResources(DescribeGatewayResourcesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeGatewayResourcesError>> DescribeGatewayResourcesAsResult(DescribeGatewayResourcesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeGatewayResourcesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +76,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `DescribeGatewayRoute(DescribeGatewayRouteOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeGatewayRouteError>> DescribeGatewayRouteAsResult(DescribeGatewayRouteOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeGatewayRouteError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -87,6 +92,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `DescribeServiceRevisions(DescribeServiceRevisionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeServiceRevisionsError>> DescribeServiceRevisionsAsResult(DescribeServiceRevisionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeServiceRevisionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -102,6 +108,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `DiscoverPollEndpoint(DiscoverPollEndpointOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DiscoverPollEndpointError>> DiscoverPollEndpointAsResult(DiscoverPollEndpointOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DiscoverPollEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -117,6 +124,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `ExecuteCommand(ExecuteCommandOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ExecuteCommandError>> ExecuteCommandAsResult(ExecuteCommandOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ExecuteCommandError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -132,6 +140,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `GetTaskProtection(GetTaskProtectionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetTaskProtectionError>> GetTaskProtectionAsResult(GetTaskProtectionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTaskProtectionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -147,6 +156,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `ListDaemonDeployments(ListDaemonDeploymentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListDaemonDeploymentsError>> ListDaemonDeploymentsAsResult(ListDaemonDeploymentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDaemonDeploymentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -162,6 +172,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `ListGatewayClusterAssociations(ListGatewayClusterAssociationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListGatewayClusterAssociationsError>> ListGatewayClusterAssociationsAsResult(ListGatewayClusterAssociationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListGatewayClusterAssociationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -177,6 +188,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `ListGatewayRoutes(ListGatewayRoutesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListGatewayRoutesError>> ListGatewayRoutesAsResult(ListGatewayRoutesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListGatewayRoutesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -192,6 +204,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `ListServicesByNamespace(ListServicesByNamespaceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListServicesByNamespaceError>> ListServicesByNamespaceAsResult(ListServicesByNamespaceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListServicesByNamespaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -207,6 +220,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `ListTagsForResource2(ListTagsForResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListTagsForResource2Error>> ListTagsForResource2AsResult(ListTagsForResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTagsForResource2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -222,6 +236,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `ListTaskDefinitionFamilies(ListTaskDefinitionFamiliesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListTaskDefinitionFamiliesError>> ListTaskDefinitionFamiliesAsResult(ListTaskDefinitionFamiliesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTaskDefinitionFamiliesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -237,6 +252,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `PutAccountSettingDefault(PutAccountSettingDefaultOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutAccountSettingDefaultError>> PutAccountSettingDefaultAsResult(PutAccountSettingDefaultOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutAccountSettingDefaultError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -252,6 +268,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `PutClusterCapacityProviders(PutClusterCapacityProvidersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutClusterCapacityProvidersError>> PutClusterCapacityProvidersAsResult(PutClusterCapacityProvidersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutClusterCapacityProvidersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -267,6 +284,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `SubmitAttachmentStateChanges(SubmitAttachmentStateChangesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, SubmitAttachmentStateChangesError>> SubmitAttachmentStateChangesAsResult(SubmitAttachmentStateChangesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SubmitAttachmentStateChangesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -282,6 +300,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `SubmitContainerStateChange(SubmitContainerStateChangeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, SubmitContainerStateChangeError>> SubmitContainerStateChangeAsResult(SubmitContainerStateChangeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SubmitContainerStateChangeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -297,6 +316,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `SubmitTaskStateChange(SubmitTaskStateChangeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, SubmitTaskStateChangeError>> SubmitTaskStateChangeAsResult(SubmitTaskStateChangeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<SubmitTaskStateChangeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -312,6 +332,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `TagResource2(TagResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, TagResource2Error>> TagResource2AsResult(TagResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TagResource2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -327,6 +348,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `UntagResource2(UntagResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UntagResource2Error>> UntagResource2AsResult(UntagResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UntagResource2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -342,6 +364,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `UpdateClusterSettings(UpdateClusterSettingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateClusterSettingsError>> UpdateClusterSettingsAsResult(UpdateClusterSettingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateClusterSettingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -357,6 +380,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `UpdateContainerAgent(UpdateContainerAgentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateContainerAgentError>> UpdateContainerAgentAsResult(UpdateContainerAgentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateContainerAgentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -372,6 +396,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `UpdateContainerInstancesState(UpdateContainerInstancesStateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateContainerInstancesStateError>> UpdateContainerInstancesStateAsResult(UpdateContainerInstancesStateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateContainerInstancesStateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -387,6 +412,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `UpdateServicePrimaryTaskSet(UpdateServicePrimaryTaskSetOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateServicePrimaryTaskSetError>> UpdateServicePrimaryTaskSetAsResult(UpdateServicePrimaryTaskSetOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateServicePrimaryTaskSetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -402,6 +428,7 @@ Accessor: `client.Operations` · Source: `src/AmazonEcs/Api/Operations.cs` · 27
 - **Signature**: `UpdateTaskProtection(UpdateTaskProtectionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateTaskProtectionError>> UpdateTaskProtectionAsResult(UpdateTaskProtectionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateTaskProtectionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

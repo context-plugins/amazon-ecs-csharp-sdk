@@ -12,8 +12,9 @@ public record EbsTagSpecification
     /// <summary>
     /// The type of volume resource.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("resourceType")]
-    public string ResourceType { get; } = "volume";
+    public string ResourceType { get; private init; } = "volume";
 
     /// <summary>
     /// The tags applied to this Amazon EBS volume. AmazonECSCreated and AmazonECSManaged are reserved tags that can't be used.

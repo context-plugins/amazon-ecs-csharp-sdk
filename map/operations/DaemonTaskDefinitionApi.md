@@ -12,6 +12,7 @@ Accessor: `client.DaemonTaskDefinitionApi` · Source: `src/AmazonEcs/Api/DaemonT
 - **Signature**: `DeleteDaemonTaskDefinition(DeleteDaemonTaskDefinitionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteDaemonTaskDefinitionError>> DeleteDaemonTaskDefinitionAsResult(DeleteDaemonTaskDefinitionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteDaemonTaskDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.DaemonTaskDefinitionApi` · Source: `src/AmazonEcs/Api/DaemonT
 - **Signature**: `DescribeDaemonTaskDefinition(DescribeDaemonTaskDefinitionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeDaemonTaskDefinitionError>> DescribeDaemonTaskDefinitionAsResult(DescribeDaemonTaskDefinitionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeDaemonTaskDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.DaemonTaskDefinitionApi` · Source: `src/AmazonEcs/Api/DaemonT
 - **Signature**: `ListDaemonTaskDefinitions(ListDaemonTaskDefinitionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListDaemonTaskDefinitionsError>> ListDaemonTaskDefinitionsAsResult(ListDaemonTaskDefinitionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDaemonTaskDefinitionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.DaemonTaskDefinitionApi` · Source: `src/AmazonEcs/Api/DaemonT
 - **Signature**: `RegisterDaemonTaskDefinition(RegisterDaemonTaskDefinitionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RegisterDaemonTaskDefinitionError>> RegisterDaemonTaskDefinitionAsResult(RegisterDaemonTaskDefinitionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RegisterDaemonTaskDefinitionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -12,6 +12,7 @@ Accessor: `client.ExpressGatewayService` · Source: `src/AmazonEcs/Api/ExpressGa
 - **Signature**: `CreateExpressGatewayService(CreateExpressGatewayServiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateExpressGatewayServiceError>> CreateExpressGatewayServiceAsResult(CreateExpressGatewayServiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateExpressGatewayServiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.ExpressGatewayService` · Source: `src/AmazonEcs/Api/ExpressGa
 - **Signature**: `DeleteExpressGatewayService(DeleteExpressGatewayServiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteExpressGatewayServiceError>> DeleteExpressGatewayServiceAsResult(DeleteExpressGatewayServiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteExpressGatewayServiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.ExpressGatewayService` · Source: `src/AmazonEcs/Api/ExpressGa
 - **Signature**: `DescribeExpressGatewayService(DescribeExpressGatewayServiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeExpressGatewayServiceError>> DescribeExpressGatewayServiceAsResult(DescribeExpressGatewayServiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeExpressGatewayServiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.ExpressGatewayService` · Source: `src/AmazonEcs/Api/ExpressGa
 - **Signature**: `UpdateExpressGatewayService(UpdateExpressGatewayServiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateExpressGatewayServiceError>> UpdateExpressGatewayServiceAsResult(UpdateExpressGatewayServiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateExpressGatewayServiceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 403, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

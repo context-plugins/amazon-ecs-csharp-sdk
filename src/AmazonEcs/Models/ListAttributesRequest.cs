@@ -15,8 +15,9 @@ public record ListAttributesRequest
     /// <summary>
     /// The type of the target to list attributes with.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("targetType")]
-    public string TargetType { get; } = "container-instance";
+    public string TargetType { get; private init; } = "container-instance";
 
     /// <summary>
     /// The name of the attribute to filter the results with.

@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -51,6 +51,29 @@ catch (ApiException<DeleteAccountSettingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccountSetting.DeleteAccountSettingAsResult(new DeleteAccountSettingOperationRequest
+{
+    XAmzTarget = XAmzTarget.AmazonEc2ContainerServiceV20141113DeleteAccountSetting,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -69,6 +92,8 @@ catch (ApiException<DeleteAccountSettingError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DeleteAccountSettingError](src/AmazonEcs/Errors/DeleteAccountSettingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteAccountSettingError&gt;&gt; DeleteAccountSettingAsResult(DeleteAccountSettingOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -119,6 +144,29 @@ catch (ApiException<ListAccountSettingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccountSetting.ListAccountSettingsAsResult(new ListAccountSettingsOperationRequest
+{
+    XAmzTarget = XAmzTargetListAccountSettings.AmazonEc2ContainerServiceV20141113ListAccountSettings,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -137,6 +185,8 @@ catch (ApiException<ListAccountSettingsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListAccountSettingsError](src/AmazonEcs/Errors/ListAccountSettingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAccountSettingsError&gt;&gt; ListAccountSettingsAsResult(ListAccountSettingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -187,6 +237,29 @@ catch (ApiException<PutAccountSettingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AccountSetting.PutAccountSettingAsResult(new PutAccountSettingOperationRequest
+{
+    XAmzTarget = XAmzTargetPutAccountSetting.AmazonEc2ContainerServiceV20141113PutAccountSetting,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -205,6 +278,8 @@ catch (ApiException<PutAccountSettingError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[PutAccountSettingError](src/AmazonEcs/Errors/PutAccountSettingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutAccountSettingError&gt;&gt; PutAccountSettingAsResult(PutAccountSettingOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -259,6 +334,30 @@ catch (ApiException<CreateServiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonEcsAmazonElasticContainerServiceEcsApi.CreateServiceAsResult(
+    new CreateServiceOperationRequest
+    {
+        XAmzTarget = XAmzTargetAmazonEc2ContainerServiceAmazonEcsAmazonElasticContainerServiceEcsApiApi.AmazonEc2ContainerServiceV20141113CreateService,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -277,6 +376,8 @@ catch (ApiException<CreateServiceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[CreateServiceError](src/AmazonEcs/Errors/CreateServiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateServiceError&gt;&gt; CreateServiceAsResult(CreateServiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -327,6 +428,30 @@ catch (ApiException<DeleteServiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonEcsAmazonElasticContainerServiceEcsApi.DeleteServiceAsResult(
+    new DeleteServiceOperationRequest
+    {
+        XAmzTarget = XAmzTargetDeleteService.AmazonEc2ContainerServiceV20141113DeleteService,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -345,6 +470,8 @@ catch (ApiException<DeleteServiceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DeleteServiceError](src/AmazonEcs/Errors/DeleteServiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteServiceError&gt;&gt; DeleteServiceAsResult(DeleteServiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -395,6 +522,30 @@ catch (ApiException<DescribeServicesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonEcsAmazonElasticContainerServiceEcsApi.DescribeServicesAsResult(
+    new DescribeServicesOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeServices.AmazonEc2ContainerServiceV20141113DescribeServices,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -413,6 +564,8 @@ catch (ApiException<DescribeServicesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DescribeServicesError](src/AmazonEcs/Errors/DescribeServicesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeServicesError&gt;&gt; DescribeServicesAsResult(DescribeServicesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -463,6 +616,30 @@ catch (ApiException<ListServicesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonEcsAmazonElasticContainerServiceEcsApi.ListServicesAsResult(
+    new ListServicesOperationRequest
+    {
+        XAmzTarget = XAmzTargetListServices.AmazonEc2ContainerServiceV20141113ListServices,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -481,6 +658,8 @@ catch (ApiException<ListServicesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListServicesError](src/AmazonEcs/Errors/ListServicesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListServicesError&gt;&gt; ListServicesAsResult(ListServicesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -531,6 +710,30 @@ catch (ApiException<UpdateServiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AmazonEcsAmazonElasticContainerServiceEcsApi.UpdateServiceAsResult(
+    new UpdateServiceOperationRequest
+    {
+        XAmzTarget = XAmzTargetUpdateService.AmazonEc2ContainerServiceV20141113UpdateService,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -549,6 +752,8 @@ catch (ApiException<UpdateServiceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[UpdateServiceError](src/AmazonEcs/Errors/UpdateServiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateServiceError&gt;&gt; UpdateServiceAsResult(UpdateServiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -603,6 +808,29 @@ catch (ApiException<DeleteAttributesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AttributeApi.DeleteAttributesAsResult(new DeleteAttributesOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteAttributes.AmazonEc2ContainerServiceV20141113DeleteAttributes,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -621,6 +849,8 @@ catch (ApiException<DeleteAttributesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DeleteAttributesError](src/AmazonEcs/Errors/DeleteAttributesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteAttributesError&gt;&gt; DeleteAttributesAsResult(DeleteAttributesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -671,6 +901,29 @@ catch (ApiException<ListAttributesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AttributeApi.ListAttributesAsResult(new ListAttributesOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonEc2ContainerServiceAttributeApi.AmazonEc2ContainerServiceV20141113ListAttributes,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -689,6 +942,8 @@ catch (ApiException<ListAttributesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListAttributesError](src/AmazonEcs/Errors/ListAttributesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAttributesError&gt;&gt; ListAttributesAsResult(ListAttributesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -739,6 +994,29 @@ catch (ApiException<PutAttributesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AttributeApi.PutAttributesAsResult(new PutAttributesOperationRequest
+{
+    XAmzTarget = XAmzTargetPutAttributes.AmazonEc2ContainerServiceV20141113PutAttributes,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -757,6 +1035,8 @@ catch (ApiException<PutAttributesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[PutAttributesError](src/AmazonEcs/Errors/PutAttributesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutAttributesError&gt;&gt; PutAttributesAsResult(PutAttributesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -811,6 +1091,29 @@ catch (ApiException<CreateCapacityProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CapacityProviders.CreateCapacityProviderAsResult(new CreateCapacityProviderOperationRequest
+{
+    XAmzTarget = XAmzTargetCreateCapacityProvider.AmazonEc2ContainerServiceV20141113CreateCapacityProvider,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -829,6 +1132,8 @@ catch (ApiException<CreateCapacityProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[CreateCapacityProviderError](src/AmazonEcs/Errors/CreateCapacityProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateCapacityProviderError&gt;&gt; CreateCapacityProviderAsResult(CreateCapacityProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -879,6 +1184,29 @@ catch (ApiException<DeleteCapacityProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CapacityProviders.DeleteCapacityProviderAsResult(new DeleteCapacityProviderOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteCapacityProvider.AmazonEc2ContainerServiceV20141113DeleteCapacityProvider,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -897,6 +1225,8 @@ catch (ApiException<DeleteCapacityProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DeleteCapacityProviderError](src/AmazonEcs/Errors/DeleteCapacityProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteCapacityProviderError&gt;&gt; DeleteCapacityProviderAsResult(DeleteCapacityProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -947,6 +1277,30 @@ catch (ApiException<DescribeCapacityProvidersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CapacityProviders.DescribeCapacityProvidersAsResult(
+    new DescribeCapacityProvidersOperationRequest
+    {
+        XAmzTarget = XAmzTargetAmazonEc2ContainerServiceCapacityProvidersApi.AmazonEc2ContainerServiceV20141113DescribeCapacityProviders,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -965,6 +1319,8 @@ catch (ApiException<DescribeCapacityProvidersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DescribeCapacityProvidersError](src/AmazonEcs/Errors/DescribeCapacityProvidersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeCapacityProvidersError&gt;&gt; DescribeCapacityProvidersAsResult(DescribeCapacityProvidersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1015,6 +1371,29 @@ catch (ApiException<UpdateCapacityProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CapacityProviders.UpdateCapacityProviderAsResult(new UpdateCapacityProviderOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateCapacityProvider.AmazonEc2ContainerServiceV20141113UpdateCapacityProvider,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1033,6 +1412,8 @@ catch (ApiException<UpdateCapacityProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[UpdateCapacityProviderError](src/AmazonEcs/Errors/UpdateCapacityProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateCapacityProviderError&gt;&gt; UpdateCapacityProviderAsResult(UpdateCapacityProviderOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1087,6 +1468,29 @@ catch (ApiException<CreateClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.CreateClusterAsResult(new CreateClusterOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonEc2ContainerServiceClustersApi.AmazonEc2ContainerServiceV20141113CreateCluster,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1105,6 +1509,8 @@ catch (ApiException<CreateClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[CreateClusterError](src/AmazonEcs/Errors/CreateClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateClusterError&gt;&gt; CreateClusterAsResult(CreateClusterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1155,6 +1561,29 @@ catch (ApiException<DeleteClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.DeleteClusterAsResult(new DeleteClusterOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteCluster.AmazonEc2ContainerServiceV20141113DeleteCluster,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1173,6 +1602,8 @@ catch (ApiException<DeleteClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DeleteClusterError](src/AmazonEcs/Errors/DeleteClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteClusterError&gt;&gt; DeleteClusterAsResult(DeleteClusterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1223,6 +1654,29 @@ catch (ApiException<DescribeClustersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.DescribeClustersAsResult(new DescribeClustersOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeClusters.AmazonEc2ContainerServiceV20141113DescribeClusters,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1241,6 +1695,8 @@ catch (ApiException<DescribeClustersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DescribeClustersError](src/AmazonEcs/Errors/DescribeClustersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeClustersError&gt;&gt; DescribeClustersAsResult(DescribeClustersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1291,6 +1747,29 @@ catch (ApiException<ListClustersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.ListClustersAsResult(new ListClustersOperationRequest
+{
+    XAmzTarget = XAmzTargetListClusters.AmazonEc2ContainerServiceV20141113ListClusters,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1309,6 +1788,8 @@ catch (ApiException<ListClustersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListClustersError](src/AmazonEcs/Errors/ListClustersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListClustersError&gt;&gt; ListClustersAsResult(ListClustersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1359,6 +1840,29 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.ListTagsForResourceAsResult(new ListTagsForResourceOperationRequest
+{
+    XAmzTarget = XAmzTargetListTagsForResource.AmazonEc2ContainerServiceV20141113ListTagsForResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1377,6 +1881,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonEcs/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1427,6 +1933,29 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.TagResourceAsResult(new TagResourceOperationRequest
+{
+    XAmzTarget = XAmzTargetTagResource.AmazonEc2ContainerServiceV20141113TagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1445,6 +1974,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonEcs/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1495,6 +2026,29 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.UntagResourceAsResult(new UntagResourceOperationRequest
+{
+    XAmzTarget = XAmzTargetUntagResource.AmazonEc2ContainerServiceV20141113UntagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1513,6 +2067,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonEcs/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1563,6 +2119,29 @@ catch (ApiException<UpdateClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Clusters.UpdateClusterAsResult(new UpdateClusterOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateCluster.AmazonEc2ContainerServiceV20141113UpdateCluster,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1581,6 +2160,8 @@ catch (ApiException<UpdateClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[UpdateClusterError](src/AmazonEcs/Errors/UpdateClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateClusterError&gt;&gt; UpdateClusterAsResult(UpdateClusterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1635,6 +2216,30 @@ catch (ApiException<DeregisterContainerInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContainerInstances.DeregisterContainerInstanceAsResult(
+    new DeregisterContainerInstanceOperationRequest
+    {
+        XAmzTarget = XAmzTargetAmazonEc2ContainerServiceContainerInstancesApi.AmazonEc2ContainerServiceV20141113DeregisterContainerInstance,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1653,6 +2258,8 @@ catch (ApiException<DeregisterContainerInstanceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DeregisterContainerInstanceError](src/AmazonEcs/Errors/DeregisterContainerInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeregisterContainerInstanceError&gt;&gt; DeregisterContainerInstanceAsResult(DeregisterContainerInstanceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1703,6 +2310,30 @@ catch (ApiException<DescribeContainerInstancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContainerInstances.DescribeContainerInstancesAsResult(
+    new DescribeContainerInstancesOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeContainerInstances.AmazonEc2ContainerServiceV20141113DescribeContainerInstances,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1721,6 +2352,8 @@ catch (ApiException<DescribeContainerInstancesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DescribeContainerInstancesError](src/AmazonEcs/Errors/DescribeContainerInstancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeContainerInstancesError&gt;&gt; DescribeContainerInstancesAsResult(DescribeContainerInstancesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1771,6 +2404,29 @@ catch (ApiException<ListContainerInstancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContainerInstances.ListContainerInstancesAsResult(new ListContainerInstancesOperationRequest
+{
+    XAmzTarget = XAmzTargetListContainerInstances.AmazonEc2ContainerServiceV20141113ListContainerInstances,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1789,6 +2445,8 @@ catch (ApiException<ListContainerInstancesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListContainerInstancesError](src/AmazonEcs/Errors/ListContainerInstancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListContainerInstancesError&gt;&gt; ListContainerInstancesAsResult(ListContainerInstancesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1839,6 +2497,30 @@ catch (ApiException<RegisterContainerInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ContainerInstances.RegisterContainerInstanceAsResult(
+    new RegisterContainerInstanceOperationRequest
+    {
+        XAmzTarget = XAmzTargetRegisterContainerInstance.AmazonEc2ContainerServiceV20141113RegisterContainerInstance,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1857,6 +2539,8 @@ catch (ApiException<RegisterContainerInstanceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[RegisterContainerInstanceError](src/AmazonEcs/Errors/RegisterContainerInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RegisterContainerInstanceError&gt;&gt; RegisterContainerInstanceAsResult(RegisterContainerInstanceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1911,6 +2595,29 @@ catch (ApiException<CreateDaemonError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Daemon.CreateDaemonAsResult(new CreateDaemonOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonEc2ContainerServiceDaemonApi.AmazonEc2ContainerServiceV20141113CreateDaemon,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1929,6 +2636,8 @@ catch (ApiException<CreateDaemonError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[CreateDaemonError](src/AmazonEcs/Errors/CreateDaemonError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDaemonError&gt;&gt; CreateDaemonAsResult(CreateDaemonOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1979,6 +2688,29 @@ catch (ApiException<DeleteDaemonError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Daemon.DeleteDaemonAsResult(new DeleteDaemonOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteDaemon.AmazonEc2ContainerServiceV20141113DeleteDaemon,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1997,6 +2729,8 @@ catch (ApiException<DeleteDaemonError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DeleteDaemonError](src/AmazonEcs/Errors/DeleteDaemonError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDaemonError&gt;&gt; DeleteDaemonAsResult(DeleteDaemonOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2047,6 +2781,29 @@ catch (ApiException<DescribeDaemonError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Daemon.DescribeDaemonAsResult(new DescribeDaemonOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeDaemon.AmazonEc2ContainerServiceV20141113DescribeDaemon,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2065,6 +2822,8 @@ catch (ApiException<DescribeDaemonError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DescribeDaemonError](src/AmazonEcs/Errors/DescribeDaemonError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDaemonError&gt;&gt; DescribeDaemonAsResult(DescribeDaemonOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2115,6 +2874,29 @@ catch (ApiException<ListDaemonsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Daemon.ListDaemonsAsResult(new ListDaemonsOperationRequest
+{
+    XAmzTarget = XAmzTargetListDaemons.AmazonEc2ContainerServiceV20141113ListDaemons,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2133,6 +2915,8 @@ catch (ApiException<ListDaemonsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListDaemonsError](src/AmazonEcs/Errors/ListDaemonsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListDaemonsError&gt;&gt; ListDaemonsAsResult(ListDaemonsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2183,6 +2967,29 @@ catch (ApiException<UpdateDaemonError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Daemon.UpdateDaemonAsResult(new UpdateDaemonOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateDaemon.AmazonEc2ContainerServiceV20141113UpdateDaemon,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2201,6 +3008,8 @@ catch (ApiException<UpdateDaemonError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[UpdateDaemonError](src/AmazonEcs/Errors/UpdateDaemonError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateDaemonError&gt;&gt; UpdateDaemonAsResult(UpdateDaemonOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2255,6 +3064,30 @@ catch (ApiException<DeleteDaemonTaskDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DaemonTaskDefinitionApi.DeleteDaemonTaskDefinitionAsResult(
+    new DeleteDaemonTaskDefinitionOperationRequest
+    {
+        XAmzTarget = XAmzTargetAmazonEc2ContainerServiceDaemonTaskDefinitionApi.AmazonEc2ContainerServiceV20141113DeleteDaemonTaskDefinition,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2273,6 +3106,8 @@ catch (ApiException<DeleteDaemonTaskDefinitionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DeleteDaemonTaskDefinitionError](src/AmazonEcs/Errors/DeleteDaemonTaskDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDaemonTaskDefinitionError&gt;&gt; DeleteDaemonTaskDefinitionAsResult(DeleteDaemonTaskDefinitionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2323,6 +3158,30 @@ catch (ApiException<DescribeDaemonTaskDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DaemonTaskDefinitionApi.DescribeDaemonTaskDefinitionAsResult(
+    new DescribeDaemonTaskDefinitionOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeDaemonTaskDefinition.AmazonEc2ContainerServiceV20141113DescribeDaemonTaskDefinition,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2341,6 +3200,8 @@ catch (ApiException<DescribeDaemonTaskDefinitionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DescribeDaemonTaskDefinitionError](src/AmazonEcs/Errors/DescribeDaemonTaskDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDaemonTaskDefinitionError&gt;&gt; DescribeDaemonTaskDefinitionAsResult(DescribeDaemonTaskDefinitionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2391,6 +3252,30 @@ catch (ApiException<ListDaemonTaskDefinitionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DaemonTaskDefinitionApi.ListDaemonTaskDefinitionsAsResult(
+    new ListDaemonTaskDefinitionsOperationRequest
+    {
+        XAmzTarget = XAmzTargetListDaemonTaskDefinitions.AmazonEc2ContainerServiceV20141113ListDaemonTaskDefinitions,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2409,6 +3294,8 @@ catch (ApiException<ListDaemonTaskDefinitionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListDaemonTaskDefinitionsError](src/AmazonEcs/Errors/ListDaemonTaskDefinitionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListDaemonTaskDefinitionsError&gt;&gt; ListDaemonTaskDefinitionsAsResult(ListDaemonTaskDefinitionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2459,6 +3346,30 @@ catch (ApiException<RegisterDaemonTaskDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DaemonTaskDefinitionApi.RegisterDaemonTaskDefinitionAsResult(
+    new RegisterDaemonTaskDefinitionOperationRequest
+    {
+        XAmzTarget = XAmzTargetRegisterDaemonTaskDefinition.AmazonEc2ContainerServiceV20141113RegisterDaemonTaskDefinition,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2477,6 +3388,8 @@ catch (ApiException<RegisterDaemonTaskDefinitionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[RegisterDaemonTaskDefinitionError](src/AmazonEcs/Errors/RegisterDaemonTaskDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RegisterDaemonTaskDefinitionError&gt;&gt; RegisterDaemonTaskDefinitionAsResult(RegisterDaemonTaskDefinitionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2531,6 +3444,30 @@ catch (ApiException<CreateExpressGatewayServiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ExpressGatewayService.CreateExpressGatewayServiceAsResult(
+    new CreateExpressGatewayServiceOperationRequest
+    {
+        XAmzTarget = XAmzTargetAmazonEc2ContainerServiceExpressGatewayServiceApi.AmazonEc2ContainerServiceV20141113CreateExpressGatewayService,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2549,6 +3486,8 @@ catch (ApiException<CreateExpressGatewayServiceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[CreateExpressGatewayServiceError](src/AmazonEcs/Errors/CreateExpressGatewayServiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateExpressGatewayServiceError&gt;&gt; CreateExpressGatewayServiceAsResult(CreateExpressGatewayServiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2599,6 +3538,30 @@ catch (ApiException<DeleteExpressGatewayServiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ExpressGatewayService.DeleteExpressGatewayServiceAsResult(
+    new DeleteExpressGatewayServiceOperationRequest
+    {
+        XAmzTarget = XAmzTargetDeleteExpressGatewayService.AmazonEc2ContainerServiceV20141113DeleteExpressGatewayService,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2617,6 +3580,8 @@ catch (ApiException<DeleteExpressGatewayServiceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DeleteExpressGatewayServiceError](src/AmazonEcs/Errors/DeleteExpressGatewayServiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteExpressGatewayServiceError&gt;&gt; DeleteExpressGatewayServiceAsResult(DeleteExpressGatewayServiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2667,6 +3632,30 @@ catch (ApiException<DescribeExpressGatewayServiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ExpressGatewayService.DescribeExpressGatewayServiceAsResult(
+    new DescribeExpressGatewayServiceOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeExpressGatewayService.AmazonEc2ContainerServiceV20141113DescribeExpressGatewayService,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2685,6 +3674,8 @@ catch (ApiException<DescribeExpressGatewayServiceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DescribeExpressGatewayServiceError](src/AmazonEcs/Errors/DescribeExpressGatewayServiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeExpressGatewayServiceError&gt;&gt; DescribeExpressGatewayServiceAsResult(DescribeExpressGatewayServiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2735,6 +3726,30 @@ catch (ApiException<UpdateExpressGatewayServiceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ExpressGatewayService.UpdateExpressGatewayServiceAsResult(
+    new UpdateExpressGatewayServiceOperationRequest
+    {
+        XAmzTarget = XAmzTargetUpdateExpressGatewayService.AmazonEc2ContainerServiceV20141113UpdateExpressGatewayService,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2753,6 +3768,8 @@ catch (ApiException<UpdateExpressGatewayServiceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[UpdateExpressGatewayServiceError](src/AmazonEcs/Errors/UpdateExpressGatewayServiceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateExpressGatewayServiceError&gt;&gt; UpdateExpressGatewayServiceAsResult(UpdateExpressGatewayServiceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2807,6 +3824,29 @@ catch (ApiException<AssociateGatewayWithClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GatewayApi.AssociateGatewayWithClusterAsResult(new AssociateGatewayWithClusterOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonEc2ContainerServiceGatewayApi.AmazonEc2ContainerServiceV20141113AssociateGatewayWithCluster,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2825,6 +3865,8 @@ catch (ApiException<AssociateGatewayWithClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[AssociateGatewayWithClusterError](src/AmazonEcs/Errors/AssociateGatewayWithClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AssociateGatewayWithClusterError&gt;&gt; AssociateGatewayWithClusterAsResult(AssociateGatewayWithClusterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2875,6 +3917,29 @@ catch (ApiException<CreateGatewayError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GatewayApi.CreateGatewayAsResult(new CreateGatewayOperationRequest
+{
+    XAmzTarget = XAmzTargetCreateGateway.AmazonEc2ContainerServiceV20141113CreateGateway,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2893,6 +3958,8 @@ catch (ApiException<CreateGatewayError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[CreateGatewayError](src/AmazonEcs/Errors/CreateGatewayError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateGatewayError&gt;&gt; CreateGatewayAsResult(CreateGatewayOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2943,6 +4010,29 @@ catch (ApiException<DeleteGatewayError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GatewayApi.DeleteGatewayAsResult(new DeleteGatewayOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteGateway.AmazonEc2ContainerServiceV20141113DeleteGateway,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2961,6 +4051,8 @@ catch (ApiException<DeleteGatewayError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DeleteGatewayError](src/AmazonEcs/Errors/DeleteGatewayError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteGatewayError&gt;&gt; DeleteGatewayAsResult(DeleteGatewayOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3011,6 +4103,29 @@ catch (ApiException<DescribeGatewayError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GatewayApi.DescribeGatewayAsResult(new DescribeGatewayOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeGateway.AmazonEc2ContainerServiceV20141113DescribeGateway,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3029,6 +4144,8 @@ catch (ApiException<DescribeGatewayError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DescribeGatewayError](src/AmazonEcs/Errors/DescribeGatewayError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeGatewayError&gt;&gt; DescribeGatewayAsResult(DescribeGatewayOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3079,6 +4196,30 @@ catch (ApiException<DisassociateGatewayFromClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GatewayApi.DisassociateGatewayFromClusterAsResult(
+    new DisassociateGatewayFromClusterOperationRequest
+    {
+        XAmzTarget = XAmzTargetDisassociateGatewayFromCluster.AmazonEc2ContainerServiceV20141113DisassociateGatewayFromCluster,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3097,6 +4238,8 @@ catch (ApiException<DisassociateGatewayFromClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DisassociateGatewayFromClusterError](src/AmazonEcs/Errors/DisassociateGatewayFromClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DisassociateGatewayFromClusterError&gt;&gt; DisassociateGatewayFromClusterAsResult(DisassociateGatewayFromClusterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3147,6 +4290,29 @@ catch (ApiException<ListGatewaysError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GatewayApi.ListGatewaysAsResult(new ListGatewaysOperationRequest
+{
+    XAmzTarget = XAmzTargetListGateways.AmazonEc2ContainerServiceV20141113ListGateways,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3165,6 +4331,8 @@ catch (ApiException<ListGatewaysError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListGatewaysError](src/AmazonEcs/Errors/ListGatewaysError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListGatewaysError&gt;&gt; ListGatewaysAsResult(ListGatewaysOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3215,6 +4383,29 @@ catch (ApiException<UpdateGatewayError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GatewayApi.UpdateGatewayAsResult(new UpdateGatewayOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateGateway.AmazonEc2ContainerServiceV20141113UpdateGateway,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3233,6 +4424,8 @@ catch (ApiException<UpdateGatewayError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[UpdateGatewayError](src/AmazonEcs/Errors/UpdateGatewayError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateGatewayError&gt;&gt; UpdateGatewayAsResult(UpdateGatewayOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3287,6 +4480,29 @@ catch (ApiException<ContinueServiceDeploymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ContinueServiceDeploymentAsResult(new ContinueServiceDeploymentOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonEc2ContainerServiceOperationsApi.AmazonEc2ContainerServiceV20141113ContinueServiceDeployment,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3305,6 +4521,8 @@ catch (ApiException<ContinueServiceDeploymentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ContinueServiceDeploymentError](src/AmazonEcs/Errors/ContinueServiceDeploymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ContinueServiceDeploymentError&gt;&gt; ContinueServiceDeploymentAsResult(ContinueServiceDeploymentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3355,6 +4573,29 @@ catch (ApiException<DescribeDaemonDeploymentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeDaemonDeploymentsAsResult(new DescribeDaemonDeploymentsOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeDaemonDeployments.AmazonEc2ContainerServiceV20141113DescribeDaemonDeployments,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3373,6 +4614,8 @@ catch (ApiException<DescribeDaemonDeploymentsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DescribeDaemonDeploymentsError](src/AmazonEcs/Errors/DescribeDaemonDeploymentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDaemonDeploymentsError&gt;&gt; DescribeDaemonDeploymentsAsResult(DescribeDaemonDeploymentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3423,6 +4666,29 @@ catch (ApiException<DescribeDaemonRevisionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeDaemonRevisionsAsResult(new DescribeDaemonRevisionsOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeDaemonRevisions.AmazonEc2ContainerServiceV20141113DescribeDaemonRevisions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3441,6 +4707,8 @@ catch (ApiException<DescribeDaemonRevisionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DescribeDaemonRevisionsError](src/AmazonEcs/Errors/DescribeDaemonRevisionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDaemonRevisionsError&gt;&gt; DescribeDaemonRevisionsAsResult(DescribeDaemonRevisionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3491,6 +4759,29 @@ catch (ApiException<DescribeGatewayResourcesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeGatewayResourcesAsResult(new DescribeGatewayResourcesOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeGatewayResources.AmazonEc2ContainerServiceV20141113DescribeGatewayResources,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3509,6 +4800,8 @@ catch (ApiException<DescribeGatewayResourcesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DescribeGatewayResourcesError](src/AmazonEcs/Errors/DescribeGatewayResourcesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeGatewayResourcesError&gt;&gt; DescribeGatewayResourcesAsResult(DescribeGatewayResourcesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3559,6 +4852,29 @@ catch (ApiException<DescribeGatewayRouteError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeGatewayRouteAsResult(new DescribeGatewayRouteOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeGatewayRoute.AmazonEc2ContainerServiceV20141113DescribeGatewayRoute,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3577,6 +4893,8 @@ catch (ApiException<DescribeGatewayRouteError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DescribeGatewayRouteError](src/AmazonEcs/Errors/DescribeGatewayRouteError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeGatewayRouteError&gt;&gt; DescribeGatewayRouteAsResult(DescribeGatewayRouteOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3627,6 +4945,29 @@ catch (ApiException<DescribeServiceRevisionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeServiceRevisionsAsResult(new DescribeServiceRevisionsOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeServiceRevisions.AmazonEc2ContainerServiceV20141113DescribeServiceRevisions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3645,6 +4986,8 @@ catch (ApiException<DescribeServiceRevisionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DescribeServiceRevisionsError](src/AmazonEcs/Errors/DescribeServiceRevisionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeServiceRevisionsError&gt;&gt; DescribeServiceRevisionsAsResult(DescribeServiceRevisionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3695,6 +5038,29 @@ catch (ApiException<DiscoverPollEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DiscoverPollEndpointAsResult(new DiscoverPollEndpointOperationRequest
+{
+    XAmzTarget = XAmzTargetDiscoverPollEndpoint.AmazonEc2ContainerServiceV20141113DiscoverPollEndpoint,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3713,6 +5079,8 @@ catch (ApiException<DiscoverPollEndpointError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DiscoverPollEndpointError](src/AmazonEcs/Errors/DiscoverPollEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DiscoverPollEndpointError&gt;&gt; DiscoverPollEndpointAsResult(DiscoverPollEndpointOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3763,6 +5131,29 @@ catch (ApiException<ExecuteCommandError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ExecuteCommandAsResult(new ExecuteCommandOperationRequest
+{
+    XAmzTarget = XAmzTargetExecuteCommand.AmazonEc2ContainerServiceV20141113ExecuteCommand,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3781,6 +5172,8 @@ catch (ApiException<ExecuteCommandError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ExecuteCommandError](src/AmazonEcs/Errors/ExecuteCommandError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ExecuteCommandError&gt;&gt; ExecuteCommandAsResult(ExecuteCommandOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3831,6 +5224,29 @@ catch (ApiException<GetTaskProtectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetTaskProtectionAsResult(new GetTaskProtectionOperationRequest
+{
+    XAmzTarget = XAmzTargetGetTaskProtection.AmazonEc2ContainerServiceV20141113GetTaskProtection,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3849,6 +5265,8 @@ catch (ApiException<GetTaskProtectionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[GetTaskProtectionError](src/AmazonEcs/Errors/GetTaskProtectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetTaskProtectionError&gt;&gt; GetTaskProtectionAsResult(GetTaskProtectionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3899,6 +5317,29 @@ catch (ApiException<ListDaemonDeploymentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListDaemonDeploymentsAsResult(new ListDaemonDeploymentsOperationRequest
+{
+    XAmzTarget = XAmzTargetListDaemonDeployments.AmazonEc2ContainerServiceV20141113ListDaemonDeployments,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3917,6 +5358,8 @@ catch (ApiException<ListDaemonDeploymentsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListDaemonDeploymentsError](src/AmazonEcs/Errors/ListDaemonDeploymentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListDaemonDeploymentsError&gt;&gt; ListDaemonDeploymentsAsResult(ListDaemonDeploymentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3967,6 +5410,30 @@ catch (ApiException<ListGatewayClusterAssociationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListGatewayClusterAssociationsAsResult(
+    new ListGatewayClusterAssociationsOperationRequest
+    {
+        XAmzTarget = XAmzTargetListGatewayClusterAssociations.AmazonEc2ContainerServiceV20141113ListGatewayClusterAssociations,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3985,6 +5452,8 @@ catch (ApiException<ListGatewayClusterAssociationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListGatewayClusterAssociationsError](src/AmazonEcs/Errors/ListGatewayClusterAssociationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListGatewayClusterAssociationsError&gt;&gt; ListGatewayClusterAssociationsAsResult(ListGatewayClusterAssociationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4035,6 +5504,29 @@ catch (ApiException<ListGatewayRoutesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListGatewayRoutesAsResult(new ListGatewayRoutesOperationRequest
+{
+    XAmzTarget = XAmzTargetListGatewayRoutes.AmazonEc2ContainerServiceV20141113ListGatewayRoutes,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4053,6 +5545,8 @@ catch (ApiException<ListGatewayRoutesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListGatewayRoutesError](src/AmazonEcs/Errors/ListGatewayRoutesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListGatewayRoutesError&gt;&gt; ListGatewayRoutesAsResult(ListGatewayRoutesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4103,6 +5597,29 @@ catch (ApiException<ListServicesByNamespaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListServicesByNamespaceAsResult(new ListServicesByNamespaceOperationRequest
+{
+    XAmzTarget = XAmzTargetListServicesByNamespace.AmazonEc2ContainerServiceV20141113ListServicesByNamespace,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4121,6 +5638,8 @@ catch (ApiException<ListServicesByNamespaceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListServicesByNamespaceError](src/AmazonEcs/Errors/ListServicesByNamespaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListServicesByNamespaceError&gt;&gt; ListServicesByNamespaceAsResult(ListServicesByNamespaceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4171,6 +5690,29 @@ catch (ApiException<ListTagsForResource2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListTagsForResource2AsResult(new ListTagsForResource2Request
+{
+    XAmzTarget = XAmzTargetListTagsForResource.AmazonEc2ContainerServiceV20141113ListTagsForResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4189,6 +5731,8 @@ catch (ApiException<ListTagsForResource2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResource2Error](src/AmazonEcs/Errors/ListTagsForResource2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTagsForResource2Error&gt;&gt; ListTagsForResource2AsResult(ListTagsForResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4239,6 +5783,29 @@ catch (ApiException<ListTaskDefinitionFamiliesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListTaskDefinitionFamiliesAsResult(new ListTaskDefinitionFamiliesOperationRequest
+{
+    XAmzTarget = XAmzTargetListTaskDefinitionFamilies.AmazonEc2ContainerServiceV20141113ListTaskDefinitionFamilies,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4257,6 +5824,8 @@ catch (ApiException<ListTaskDefinitionFamiliesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListTaskDefinitionFamiliesError](src/AmazonEcs/Errors/ListTaskDefinitionFamiliesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTaskDefinitionFamiliesError&gt;&gt; ListTaskDefinitionFamiliesAsResult(ListTaskDefinitionFamiliesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4307,6 +5876,29 @@ catch (ApiException<PutAccountSettingDefaultError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutAccountSettingDefaultAsResult(new PutAccountSettingDefaultOperationRequest
+{
+    XAmzTarget = XAmzTargetPutAccountSettingDefault.AmazonEc2ContainerServiceV20141113PutAccountSettingDefault,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4325,6 +5917,8 @@ catch (ApiException<PutAccountSettingDefaultError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[PutAccountSettingDefaultError](src/AmazonEcs/Errors/PutAccountSettingDefaultError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutAccountSettingDefaultError&gt;&gt; PutAccountSettingDefaultAsResult(PutAccountSettingDefaultOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4375,6 +5969,29 @@ catch (ApiException<PutClusterCapacityProvidersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutClusterCapacityProvidersAsResult(new PutClusterCapacityProvidersOperationRequest
+{
+    XAmzTarget = XAmzTargetPutClusterCapacityProviders.AmazonEc2ContainerServiceV20141113PutClusterCapacityProviders,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4393,6 +6010,8 @@ catch (ApiException<PutClusterCapacityProvidersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[PutClusterCapacityProvidersError](src/AmazonEcs/Errors/PutClusterCapacityProvidersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutClusterCapacityProvidersError&gt;&gt; PutClusterCapacityProvidersAsResult(PutClusterCapacityProvidersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4443,6 +6062,30 @@ catch (ApiException<SubmitAttachmentStateChangesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SubmitAttachmentStateChangesAsResult(
+    new SubmitAttachmentStateChangesOperationRequest
+    {
+        XAmzTarget = XAmzTargetSubmitAttachmentStateChanges.AmazonEc2ContainerServiceV20141113SubmitAttachmentStateChanges,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4461,6 +6104,8 @@ catch (ApiException<SubmitAttachmentStateChangesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[SubmitAttachmentStateChangesError](src/AmazonEcs/Errors/SubmitAttachmentStateChangesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SubmitAttachmentStateChangesError&gt;&gt; SubmitAttachmentStateChangesAsResult(SubmitAttachmentStateChangesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4511,6 +6156,29 @@ catch (ApiException<SubmitContainerStateChangeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SubmitContainerStateChangeAsResult(new SubmitContainerStateChangeOperationRequest
+{
+    XAmzTarget = XAmzTargetSubmitContainerStateChange.AmazonEc2ContainerServiceV20141113SubmitContainerStateChange,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4529,6 +6197,8 @@ catch (ApiException<SubmitContainerStateChangeError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[SubmitContainerStateChangeError](src/AmazonEcs/Errors/SubmitContainerStateChangeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SubmitContainerStateChangeError&gt;&gt; SubmitContainerStateChangeAsResult(SubmitContainerStateChangeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4579,6 +6249,29 @@ catch (ApiException<SubmitTaskStateChangeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.SubmitTaskStateChangeAsResult(new SubmitTaskStateChangeOperationRequest
+{
+    XAmzTarget = XAmzTargetSubmitTaskStateChange.AmazonEc2ContainerServiceV20141113SubmitTaskStateChange,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4597,6 +6290,8 @@ catch (ApiException<SubmitTaskStateChangeError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[SubmitTaskStateChangeError](src/AmazonEcs/Errors/SubmitTaskStateChangeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, SubmitTaskStateChangeError&gt;&gt; SubmitTaskStateChangeAsResult(SubmitTaskStateChangeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4647,6 +6342,29 @@ catch (ApiException<TagResource2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.TagResource2AsResult(new TagResource2Request
+{
+    XAmzTarget = XAmzTargetTagResource.AmazonEc2ContainerServiceV20141113TagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4665,6 +6383,8 @@ catch (ApiException<TagResource2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[TagResource2Error](src/AmazonEcs/Errors/TagResource2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagResource2Error&gt;&gt; TagResource2AsResult(TagResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4715,6 +6435,29 @@ catch (ApiException<UntagResource2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UntagResource2AsResult(new UntagResource2Request
+{
+    XAmzTarget = XAmzTargetUntagResource.AmazonEc2ContainerServiceV20141113UntagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4733,6 +6476,8 @@ catch (ApiException<UntagResource2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[UntagResource2Error](src/AmazonEcs/Errors/UntagResource2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagResource2Error&gt;&gt; UntagResource2AsResult(UntagResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4783,6 +6528,29 @@ catch (ApiException<UpdateClusterSettingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateClusterSettingsAsResult(new UpdateClusterSettingsOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateClusterSettings.AmazonEc2ContainerServiceV20141113UpdateClusterSettings,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4801,6 +6569,8 @@ catch (ApiException<UpdateClusterSettingsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[UpdateClusterSettingsError](src/AmazonEcs/Errors/UpdateClusterSettingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateClusterSettingsError&gt;&gt; UpdateClusterSettingsAsResult(UpdateClusterSettingsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4851,6 +6621,29 @@ catch (ApiException<UpdateContainerAgentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateContainerAgentAsResult(new UpdateContainerAgentOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateContainerAgent.AmazonEc2ContainerServiceV20141113UpdateContainerAgent,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4869,6 +6662,8 @@ catch (ApiException<UpdateContainerAgentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[UpdateContainerAgentError](src/AmazonEcs/Errors/UpdateContainerAgentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateContainerAgentError&gt;&gt; UpdateContainerAgentAsResult(UpdateContainerAgentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4919,6 +6714,30 @@ catch (ApiException<UpdateContainerInstancesStateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateContainerInstancesStateAsResult(
+    new UpdateContainerInstancesStateOperationRequest
+    {
+        XAmzTarget = XAmzTargetUpdateContainerInstancesState.AmazonEc2ContainerServiceV20141113UpdateContainerInstancesState,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4937,6 +6756,8 @@ catch (ApiException<UpdateContainerInstancesStateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[UpdateContainerInstancesStateError](src/AmazonEcs/Errors/UpdateContainerInstancesStateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateContainerInstancesStateError&gt;&gt; UpdateContainerInstancesStateAsResult(UpdateContainerInstancesStateOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4987,6 +6808,29 @@ catch (ApiException<UpdateServicePrimaryTaskSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateServicePrimaryTaskSetAsResult(new UpdateServicePrimaryTaskSetOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateServicePrimaryTaskSet.AmazonEc2ContainerServiceV20141113UpdateServicePrimaryTaskSet,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5005,6 +6849,8 @@ catch (ApiException<UpdateServicePrimaryTaskSetError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[UpdateServicePrimaryTaskSetError](src/AmazonEcs/Errors/UpdateServicePrimaryTaskSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateServicePrimaryTaskSetError&gt;&gt; UpdateServicePrimaryTaskSetAsResult(UpdateServicePrimaryTaskSetOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5055,6 +6901,29 @@ catch (ApiException<UpdateTaskProtectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateTaskProtectionAsResult(new UpdateTaskProtectionOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateTaskProtection.AmazonEc2ContainerServiceV20141113UpdateTaskProtection,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5073,6 +6942,8 @@ catch (ApiException<UpdateTaskProtectionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[UpdateTaskProtectionError](src/AmazonEcs/Errors/UpdateTaskProtectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateTaskProtectionError&gt;&gt; UpdateTaskProtectionAsResult(UpdateTaskProtectionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5127,6 +6998,30 @@ catch (ApiException<DescribeServiceDeploymentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServiceDeploymentApi.DescribeServiceDeploymentsAsResult(
+    new DescribeServiceDeploymentsOperationRequest
+    {
+        XAmzTarget = XAmzTargetAmazonEc2ContainerServiceServiceDeploymentApi.AmazonEc2ContainerServiceV20141113DescribeServiceDeployments,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5145,6 +7040,8 @@ catch (ApiException<DescribeServiceDeploymentsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DescribeServiceDeploymentsError](src/AmazonEcs/Errors/DescribeServiceDeploymentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeServiceDeploymentsError&gt;&gt; DescribeServiceDeploymentsAsResult(DescribeServiceDeploymentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5195,6 +7092,29 @@ catch (ApiException<ListServiceDeploymentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServiceDeploymentApi.ListServiceDeploymentsAsResult(new ListServiceDeploymentsOperationRequest
+{
+    XAmzTarget = XAmzTargetListServiceDeployments.AmazonEc2ContainerServiceV20141113ListServiceDeployments,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5213,6 +7133,8 @@ catch (ApiException<ListServiceDeploymentsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListServiceDeploymentsError](src/AmazonEcs/Errors/ListServiceDeploymentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListServiceDeploymentsError&gt;&gt; ListServiceDeploymentsAsResult(ListServiceDeploymentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5263,6 +7185,29 @@ catch (ApiException<StopServiceDeploymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ServiceDeploymentApi.StopServiceDeploymentAsResult(new StopServiceDeploymentOperationRequest
+{
+    XAmzTarget = XAmzTargetStopServiceDeployment.AmazonEc2ContainerServiceV20141113StopServiceDeployment,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5281,6 +7226,8 @@ catch (ApiException<StopServiceDeploymentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[StopServiceDeploymentError](src/AmazonEcs/Errors/StopServiceDeploymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StopServiceDeploymentError&gt;&gt; StopServiceDeploymentAsResult(StopServiceDeploymentOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5335,6 +7282,29 @@ catch (ApiException<DeleteTaskDefinitionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TaskDefinitions.DeleteTaskDefinitionsAsResult(new DeleteTaskDefinitionsOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteTaskDefinitions.AmazonEc2ContainerServiceV20141113DeleteTaskDefinitions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5353,6 +7323,8 @@ catch (ApiException<DeleteTaskDefinitionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DeleteTaskDefinitionsError](src/AmazonEcs/Errors/DeleteTaskDefinitionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteTaskDefinitionsError&gt;&gt; DeleteTaskDefinitionsAsResult(DeleteTaskDefinitionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5403,6 +7375,29 @@ catch (ApiException<DeregisterTaskDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TaskDefinitions.DeregisterTaskDefinitionAsResult(new DeregisterTaskDefinitionOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonEc2ContainerServiceTaskDefinitionsApi.AmazonEc2ContainerServiceV20141113DeregisterTaskDefinition,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5421,6 +7416,8 @@ catch (ApiException<DeregisterTaskDefinitionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DeregisterTaskDefinitionError](src/AmazonEcs/Errors/DeregisterTaskDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeregisterTaskDefinitionError&gt;&gt; DeregisterTaskDefinitionAsResult(DeregisterTaskDefinitionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5471,6 +7468,29 @@ catch (ApiException<DescribeTaskDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TaskDefinitions.DescribeTaskDefinitionAsResult(new DescribeTaskDefinitionOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeTaskDefinition.AmazonEc2ContainerServiceV20141113DescribeTaskDefinition,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5489,6 +7509,8 @@ catch (ApiException<DescribeTaskDefinitionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DescribeTaskDefinitionError](src/AmazonEcs/Errors/DescribeTaskDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeTaskDefinitionError&gt;&gt; DescribeTaskDefinitionAsResult(DescribeTaskDefinitionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5539,6 +7561,29 @@ catch (ApiException<ListTagsForResource3Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TaskDefinitions.ListTagsForResource3AsResult(new ListTagsForResource3Request
+{
+    XAmzTarget = XAmzTargetListTagsForResource.AmazonEc2ContainerServiceV20141113ListTagsForResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5557,6 +7602,8 @@ catch (ApiException<ListTagsForResource3Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResource3Error](src/AmazonEcs/Errors/ListTagsForResource3Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTagsForResource3Error&gt;&gt; ListTagsForResource3AsResult(ListTagsForResource3Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5607,6 +7654,29 @@ catch (ApiException<ListTaskDefinitionFamilies2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TaskDefinitions.ListTaskDefinitionFamilies2AsResult(new ListTaskDefinitionFamilies2Request
+{
+    XAmzTarget = XAmzTargetListTaskDefinitionFamilies.AmazonEc2ContainerServiceV20141113ListTaskDefinitionFamilies,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5625,6 +7695,8 @@ catch (ApiException<ListTaskDefinitionFamilies2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListTaskDefinitionFamilies2Error](src/AmazonEcs/Errors/ListTaskDefinitionFamilies2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTaskDefinitionFamilies2Error&gt;&gt; ListTaskDefinitionFamilies2AsResult(ListTaskDefinitionFamilies2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5675,6 +7747,29 @@ catch (ApiException<ListTaskDefinitionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TaskDefinitions.ListTaskDefinitionsAsResult(new ListTaskDefinitionsOperationRequest
+{
+    XAmzTarget = XAmzTargetListTaskDefinitions.AmazonEc2ContainerServiceV20141113ListTaskDefinitions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5693,6 +7788,8 @@ catch (ApiException<ListTaskDefinitionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListTaskDefinitionsError](src/AmazonEcs/Errors/ListTaskDefinitionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTaskDefinitionsError&gt;&gt; ListTaskDefinitionsAsResult(ListTaskDefinitionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5743,6 +7840,29 @@ catch (ApiException<RegisterTaskDefinitionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TaskDefinitions.RegisterTaskDefinitionAsResult(new RegisterTaskDefinitionOperationRequest
+{
+    XAmzTarget = XAmzTargetRegisterTaskDefinition.AmazonEc2ContainerServiceV20141113RegisterTaskDefinition,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5761,6 +7881,8 @@ catch (ApiException<RegisterTaskDefinitionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[RegisterTaskDefinitionError](src/AmazonEcs/Errors/RegisterTaskDefinitionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RegisterTaskDefinitionError&gt;&gt; RegisterTaskDefinitionAsResult(RegisterTaskDefinitionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5811,6 +7933,29 @@ catch (ApiException<TagResource3Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TaskDefinitions.TagResource3AsResult(new TagResource3Request
+{
+    XAmzTarget = XAmzTargetTagResource.AmazonEc2ContainerServiceV20141113TagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5829,6 +7974,8 @@ catch (ApiException<TagResource3Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[TagResource3Error](src/AmazonEcs/Errors/TagResource3Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagResource3Error&gt;&gt; TagResource3AsResult(TagResource3Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5879,6 +8026,29 @@ catch (ApiException<UntagResource3Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TaskDefinitions.UntagResource3AsResult(new UntagResource3Request
+{
+    XAmzTarget = XAmzTargetUntagResource.AmazonEc2ContainerServiceV20141113UntagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5897,6 +8067,8 @@ catch (ApiException<UntagResource3Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[UntagResource3Error](src/AmazonEcs/Errors/UntagResource3Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagResource3Error&gt;&gt; UntagResource3AsResult(UntagResource3Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5951,6 +8123,29 @@ catch (ApiException<CreateTaskSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TaskSetApi.CreateTaskSetAsResult(new CreateTaskSetOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonEc2ContainerServiceTaskSetApi.AmazonEc2ContainerServiceV20141113CreateTaskSet,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5969,6 +8164,8 @@ catch (ApiException<CreateTaskSetError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[CreateTaskSetError](src/AmazonEcs/Errors/CreateTaskSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateTaskSetError&gt;&gt; CreateTaskSetAsResult(CreateTaskSetOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6019,6 +8216,29 @@ catch (ApiException<DeleteTaskSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TaskSetApi.DeleteTaskSetAsResult(new DeleteTaskSetOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteTaskSet.AmazonEc2ContainerServiceV20141113DeleteTaskSet,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6037,6 +8257,8 @@ catch (ApiException<DeleteTaskSetError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DeleteTaskSetError](src/AmazonEcs/Errors/DeleteTaskSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteTaskSetError&gt;&gt; DeleteTaskSetAsResult(DeleteTaskSetOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6087,6 +8309,29 @@ catch (ApiException<DescribeTaskSetsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TaskSetApi.DescribeTaskSetsAsResult(new DescribeTaskSetsOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeTaskSets.AmazonEc2ContainerServiceV20141113DescribeTaskSets,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6105,6 +8350,8 @@ catch (ApiException<DescribeTaskSetsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DescribeTaskSetsError](src/AmazonEcs/Errors/DescribeTaskSetsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeTaskSetsError&gt;&gt; DescribeTaskSetsAsResult(DescribeTaskSetsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6155,6 +8402,29 @@ catch (ApiException<UpdateTaskSetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TaskSetApi.UpdateTaskSetAsResult(new UpdateTaskSetOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateTaskSet.AmazonEc2ContainerServiceV20141113UpdateTaskSet,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6173,6 +8443,8 @@ catch (ApiException<UpdateTaskSetError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[UpdateTaskSetError](src/AmazonEcs/Errors/UpdateTaskSetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateTaskSetError&gt;&gt; UpdateTaskSetAsResult(UpdateTaskSetOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6227,6 +8499,29 @@ catch (ApiException<DescribeTasksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tasks.DescribeTasksAsResult(new DescribeTasksOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeTasks.AmazonEc2ContainerServiceV20141113DescribeTasks,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6245,6 +8540,8 @@ catch (ApiException<DescribeTasksError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[DescribeTasksError](src/AmazonEcs/Errors/DescribeTasksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeTasksError&gt;&gt; DescribeTasksAsResult(DescribeTasksOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6295,6 +8592,29 @@ catch (ApiException<ExecuteCommand2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tasks.ExecuteCommand2AsResult(new ExecuteCommand2Request
+{
+    XAmzTarget = XAmzTargetExecuteCommand.AmazonEc2ContainerServiceV20141113ExecuteCommand,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6313,6 +8633,8 @@ catch (ApiException<ExecuteCommand2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ExecuteCommand2Error](src/AmazonEcs/Errors/ExecuteCommand2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ExecuteCommand2Error&gt;&gt; ExecuteCommand2AsResult(ExecuteCommand2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6363,6 +8685,29 @@ catch (ApiException<ListTagsForResource4Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tasks.ListTagsForResource4AsResult(new ListTagsForResource4Request
+{
+    XAmzTarget = XAmzTargetListTagsForResource.AmazonEc2ContainerServiceV20141113ListTagsForResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6381,6 +8726,8 @@ catch (ApiException<ListTagsForResource4Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResource4Error](src/AmazonEcs/Errors/ListTagsForResource4Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTagsForResource4Error&gt;&gt; ListTagsForResource4AsResult(ListTagsForResource4Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6431,6 +8778,29 @@ catch (ApiException<ListTasksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tasks.ListTasksAsResult(new ListTasksOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonEc2ContainerServiceTasksApi.AmazonEc2ContainerServiceV20141113ListTasks,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6449,6 +8819,8 @@ catch (ApiException<ListTasksError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[ListTasksError](src/AmazonEcs/Errors/ListTasksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTasksError&gt;&gt; ListTasksAsResult(ListTasksOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6499,6 +8871,29 @@ catch (ApiException<RunTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tasks.RunTaskAsResult(new RunTaskOperationRequest
+{
+    XAmzTarget = XAmzTargetRunTask.AmazonEc2ContainerServiceV20141113RunTask,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6517,6 +8912,8 @@ catch (ApiException<RunTaskError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[RunTaskError](src/AmazonEcs/Errors/RunTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RunTaskError&gt;&gt; RunTaskAsResult(RunTaskOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6567,6 +8964,29 @@ catch (ApiException<StartTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tasks.StartTaskAsResult(new StartTaskOperationRequest
+{
+    XAmzTarget = XAmzTargetStartTask.AmazonEc2ContainerServiceV20141113StartTask,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6585,6 +9005,8 @@ catch (ApiException<StartTaskError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[StartTaskError](src/AmazonEcs/Errors/StartTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartTaskError&gt;&gt; StartTaskAsResult(StartTaskOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6635,6 +9057,29 @@ catch (ApiException<StopTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tasks.StopTaskAsResult(new StopTaskOperationRequest
+{
+    XAmzTarget = XAmzTargetStopTask.AmazonEc2ContainerServiceV20141113StopTask,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6653,6 +9098,8 @@ catch (ApiException<StopTaskError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[StopTaskError](src/AmazonEcs/Errors/StopTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StopTaskError&gt;&gt; StopTaskAsResult(StopTaskOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6703,6 +9150,29 @@ catch (ApiException<TagResource4Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tasks.TagResource4AsResult(new TagResource4Request
+{
+    XAmzTarget = XAmzTargetTagResource.AmazonEc2ContainerServiceV20141113TagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6721,6 +9191,8 @@ catch (ApiException<TagResource4Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[TagResource4Error](src/AmazonEcs/Errors/TagResource4Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagResource4Error&gt;&gt; TagResource4AsResult(TagResource4Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6771,6 +9243,29 @@ catch (ApiException<UntagResource4Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tasks.UntagResource4AsResult(new UntagResource4Request
+{
+    XAmzTarget = XAmzTargetUntagResource.AmazonEc2ContainerServiceV20141113UntagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6789,6 +9284,8 @@ catch (ApiException<UntagResource4Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonEcs/Core/Exceptions/ApiException.cs)&lt;[UntagResource4Error](src/AmazonEcs/Errors/UntagResource4Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagResource4Error&gt;&gt; UntagResource4AsResult(UntagResource4Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

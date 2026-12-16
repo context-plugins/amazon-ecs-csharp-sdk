@@ -19,8 +19,9 @@ public record ManagedAgentStateChange
     /// <summary>
     /// The name of the managed agent.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("managedAgentName")]
-    public string ManagedAgentName { get; } = "ExecuteCommandAgent";
+    public string ManagedAgentName { get; private init; } = "ExecuteCommandAgent";
 
     /// <summary>
     /// The status of the managed agent.
